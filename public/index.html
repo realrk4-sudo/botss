@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5B BOT · Link your WhatsApp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>5B <span>BOT</span></h1>
+      <p>Link your WhatsApp account with a pairing code. No QR scan needed.</p>
+    </header>
+
+    <nav class="tabs">
+      <button id="tab-link" class="tab active" type="button">Link account</button>
+      <button id="tab-manage" class="tab" type="button">Manage session</button>
+    </nav>
+
+    <section id="panel-link" class="card">
+      <form id="form-link" autocomplete="off">
+        <label for="number">WhatsApp number (with country code)</label>
+        <input id="number" inputmode="numeric" placeholder="252612345678" required>
+        <div id="key-row" hidden>
+          <label for="accessKey">Access key</label>
+          <input id="accessKey" type="password" placeholder="Provided by the server owner">
+        </div>
+        <button class="primary" type="submit">Get pairing code</button>
+      </form>
+
+      <div id="result" hidden>
+        <p class="hint">Your pairing code</p>
+        <div id="code" class="ticket" aria-live="polite"></div>
+        <ol class="steps">
+          <li>Open WhatsApp → <b>Settings → Linked devices</b></li>
+          <li>Tap <b>Link a device → Link with phone number instead</b></li>
+          <li>Enter the code above</li>
+        </ol>
+        <div class="token">
+          <p class="hint">Your access token (shown once, save it!)</p>
+          <code id="token"></code>
+          <button id="copy" type="button" class="ghost">Copy token</button>
+        </div>
+        <p id="link-status" class="status">Waiting for you to enter the code…</p>
+      </div>
+      <p id="link-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="panel-manage" class="card" hidden>
+      <form id="form-manage" autocomplete="off">
+        <label for="m-number">WhatsApp number</label>
+        <input id="m-number" inputmode="numeric" required>
+        <label for="m-token">Access token</label>
+        <input id="m-token" type="password" required>
+        <button class="primary" type="submit">Check status</button>
+      </form>
+      <div id="manage-info" hidden>
+        <p id="manage-status" class="status"></p>
+        <div class="row">
+          <button id="restart" type="button" class="ghost">Restart</button>
+          <button id="logout" type="button" class="danger">Unlink &amp; delete data</button>
+        </div>
+      </div>
+      <p id="manage-error" class="error" role="alert"></p>
+    </section>
+
+    <footer>Your session and data are stored privately and isolated from every other user.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

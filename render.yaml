@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: 5b-bot
+    runtime: docker
+    plan: starter            # persistent disks require a paid plan; free plans sleep and have no disk
+    healthCheckPath: /health
+    disk:
+      name: 5b-bot-data
+      mountPath: /var/data   # sessions + JSON data live here and survive restarts and deploys
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: OWNER_NUMBER
+        sync: false
+      - key: ADMIN_KEY
+        sync: false
+      - key: ACCESS_KEY
+        sync: false
+      - key: TIMEZONE
+        value: UTC
